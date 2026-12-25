@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e19">
+<title>MOLGPT | Schnitzel Systems</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="logo">♟ MOL<span>GPT</span></div>
+    <div class="tagline">SCHNITZEL SYSTEMS · OFFLINE</div>
+
+    <button class="nav-btn active" data-page="ai">🤖 &nbsp; AI</button>
+    <button class="nav-btn" data-page="plane">✈️ &nbsp; PLANE</button>
+    <button class="nav-btn" data-page="library">🖼️ &nbsp; LIBRARY</button>
+    <button class="nav-btn" data-page="seals">🦭 &nbsp; 100 SEALS</button>
+
+    <div class="sidebar-bottom">
+      MOLGPT SYSTEM<br>
+      Local browser edition<br>
+      Simulation mode only
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <div class="topbar">
+      <h1 id="pageTitle">MOLGPT Assistant</h1>
+      <div class="status">● MOLGPT SYSTEM</div>
+    </div>
+
+    <section id="ai" class="page active">
+
+      <div class="card">
+        <h2>🤖 Welcome to MOLGPT</h2>
+        <p class="muted">
+          Your local assistant for maths, Schnitzel, ideas and your projects.
+          This version runs programmed responses directly in your browser.
+        </p>
+      </div>
+
+      <div class="card">
+        <div id="chat" class="chat">
+          <div class="message bot">
+            MOLGPT: Hello Mol! 🦭
+
+            I am online. Ask me a maths question, talk about Schnitzel,
+            or ask about the MOL CARGO project!
+          </div>
+        </div>
+
+        <div class="chat-compose">
+          <input id="chatInput"
+                 placeholder="Ask MOLGPT something..."
+                 autocomplete="off">
+          <button class="primary" id="sendBtn">Send</button>
+        </div>
+
+        <p class="small muted">
+          Try: "sqrt(144)", "What is Schnitzel?", "Hello",
+          or "What is plane mode?"
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="stat">🧮 Maths<strong>Calculator</strong></div>
+        <div class="stat">🦭 Schnitzel<strong>Seal mode</strong></div>
+        <div class="stat">✈️ Aviation<strong>Simulation</strong></div>
+      </div>
+
+    </section>
+
+    <section id="plane" class="page">
+
+      <div class="release-banner">
+        <strong>✈️ MOL CARGO PLANE — UNDER CONSTRUCTION</strong>
+        <span>We are building the plane. Please wait 4 more weeks until release.</span>
+      </div>
+
+      <div class="card">
+        <h2>✈️ MOL CARGO 001</h2>
+
+        <p class="muted">
+          Mission visualization and Tehran navigation map.
+          This is a browser simulation, not a real aircraft autopilot.
+        </p>
+
+        <div class="feature-grid">
+
+          <div class="stat">
+            Aircraft status
+            <strong id="planeStatus">STANDBY</strong>
+          </div>
+
+          <div class="stat">
+            Simulated speed
+            <strong id="planeSpeed">0 km/h</strong>
+          </div>
+
+          <div class="stat">
+            Cargo status
+            <strong id="cargoStatus">ON BOARD</strong>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="card">
+
+        <h2>🗺️ TEHRAN · SCHNITZEL AIRPORT</h2>
+
+        <p class="muted">
+          Detailed Tehran map with roads, parks, waterways,
+          neighbourhoods and location pins.
+        </p>
+
+        <div class="feature-grid">
+
+          <div class="stat">
+            Map region
+            <strong>TEHRAN, IRAN</strong>
+          </div>
+
+          <div class="stat">
+            Map storage
+            <strong>LOCAL BROWSER</strong>
+          </div>
+
+          <div class="stat">
+            Map mode
+            <strong>OFFLINE CACHE</strong>
+          </div>
+
+        </div>
+
+        <div class="map-toolbar">
+
+          <button class="primary" id="refreshTehranMap">
+            ↻ Load / Refresh Map
+          </button>
+
+          <button class="secondary" id="airportBtn">
+            📍 Reposition Airport
+          </button>
+
+          <button class="secondary" id="destinationBtn">
+            🎯 Place Destination
+          </button>
+
+          <button class="secondary" id="zoomIn">
+            ＋ Zoom
+          </button>
+
+          <button class="secondary" id="zoomOut">
+            － Zoom
+          </button>
+
+          <button class="secondary" id="resetMap">
+            ⌖ Reset View
+          </button>
+
+        </div>
+
+        <div class="map-container">
+
+          <canvas
+            id="mapCanvas"
+            aria-label="Interactive map of Tehran, Iran">
+          </canvas>
+
+          <div class="map-overlay">
+            <span>🗺️ TEHRAN</span>
+            <span>🇮🇷 IRAN</span>
+          </div>
+
+        </div>
+
+        <p id="mapMessage"
+           class="map-note"
+           role="status"
+           aria-live="polite">
+          Preparing Tehran map...
+        </p>
+
+        <div class="card">
+          <h3>🧭 Map legend</h3>
+
+          <div class="feature-grid">
+            <div class="stat">🛣️ Roads<strong>Street network</strong></div>
+            <div class="stat">🌳 Parks<strong>Green spaces</strong></div>
+            <div class="stat">💧 Water<strong>Waterways</strong></div>
+            <div class="stat">📍 Airport<strong>Schnitzel Airport</strong></div>
+            <div class="stat">🎯 Destination<strong>Your selected pin</strong></div>
+            <div class="stat">🏙️ Places<strong>Map features</strong></div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <h3>📍 SCHNITZEL AIRPORT</h3>
+
+        <p class="muted">
+          Your custom airport location in Tehran.
+        </p>
+
+        <div class="feature-grid">
+
+          <div class="stat">
+            Latitude
+            <strong>35.7610875</strong>
+          </div>
+
+          <div class="stat">
+            Longitude
+            <strong>51.4659823</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <h3>✈️ Mission simulator</h3>
+
+        <p class="muted small">
+          These controls animate a fictional mission on this screen only.
+          They do not send commands to a real aircraft.
+        </p>
+
+        <div class="row">
+
+          <button class="primary" id="startMission">
+            ▶ Start Simulation
+          </button>
+
+          <button class="secondary" id="pauseMission">
+            Ⅱ Pause
+          </button>
+
+          <button class="secondary" id="resetMission">
+            ↻ Reset
+          </button>
+
+        </div>
+
+        <p id="missionMessage" class="muted">
+          Ready for a simulated mission.
+        </p>
+
+      </div>
+
+    </section>
+
+    <section id="library" class="page">
+
+      <div class="card">
+
+        <h2>🖼️ MOL Library</h2>
+
+        <p class="muted">
+          Add pictures from your computer. They stay in this page
+          while it is open. Nothing is uploaded to a server.
+        </p>
+
+        <button class="primary" id="chooseImages">
+          ＋ Add Images
+        </button>
+
+        <input id="fileInput"
+               type="file"
+               accept="image/*"
+               multiple>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Your image collection</h3>
+
+        <div id="gallery" class="gallery">
+          <p class="muted">
+            Your library is empty. Add some pictures!
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section id="seals" class="page">
+
+      <div class="card">
+
+        <h2>🦭 THE 100 SCHNITZELS</h2>
+
+        <p class="muted">
+          One hundred seals. One hundred times the blib blib.
+        </p>
+
+        <div class="feature-grid">
+
+          <div class="stat">
+            Seal population
+            <strong>100</strong>
+          </div>
+
+          <div class="stat">
+            Mood
+            <strong>AWAWA</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="card">
+        <div id="sealGrid" class="seal-grid"></div>
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js" defer></script>
+<video id="supportBackground" autoplay muted loop playsinline>
+    <source src="molgpt-support.mp4" type="video/mp4">
+</video>
+</body>
+</html>
